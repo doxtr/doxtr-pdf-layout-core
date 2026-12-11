@@ -108,7 +108,7 @@ from .dark_file_swap import (
 
 logger = logging.getLogger(__name__)
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 register_layout("pdf", "core", "doxtr_pdf_layout_core", priority=10)
 

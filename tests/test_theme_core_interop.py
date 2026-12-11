@@ -540,3 +540,20 @@ Needs Table PDF
                 )
                 assert res.returncode == 0, f"lualatex failed:\n{res.stdout[-2000:]}"
             assert (out / "needstablecorepdf.pdf").stat().st_size > 1000
+
+
+def test_pdf_image_processing_skips_native_files_keeps_static(tmp_path: Path) -> None:
+    from types import SimpleNamespace
+    from doxtr_pdf_layout_core.image_processing import _iter_processable_image_paths
+    from doxtr_theme_core import mark_image_native_handled
+
+    outdir = tmp_path / "latex_out"
+    outdir.mkdir()
+    (outdir / "static.png").write_bytes(b"\x89PNG\r\n\x1a\n")
+    (outdir / "native_chart.png").write_bytes(b"\x89PNG\r\n\x1a\n")
+
+    app = SimpleNamespace(outdir=str(outdir), env=SimpleNamespace(), config=SimpleNamespace())
+    mark_image_native_handled(app, "native_chart.png")
+
+    yielded = [name for name, _p in _iter_processable_image_paths(app)]
+    assert yielded == ["static.png"]

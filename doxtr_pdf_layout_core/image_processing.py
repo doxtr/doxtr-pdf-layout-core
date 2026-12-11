@@ -599,9 +599,12 @@ def _iter_processable_images(app, exclude_patterns=None):
 
     dark_substituted = getattr(app.env, '_doxtr_dark_substituted', set())
     image_skip = getattr(app.env, '_doxtr_image_skip', set())
+    native_files = getattr(app.env, '_doxtr_native_image_files', set())
 
     dark_sub_basenames = {os.path.basename(uri) for uri in dark_substituted}
-    skip_basenames = {os.path.basename(uri) for uri in image_skip}
+    skip_basenames = {os.path.basename(uri) for uri in image_skip} | {
+        os.path.basename(uri) for uri in native_files if uri
+    }
 
     outdir = app.outdir
     try:
@@ -1045,9 +1048,12 @@ def _iter_processable_image_paths(app, exclude_patterns=None):
 
     dark_substituted = getattr(app.env, '_doxtr_dark_substituted', set())
     image_skip = getattr(app.env, '_doxtr_image_skip', set())
+    native_files = getattr(app.env, '_doxtr_native_image_files', set())
 
     dark_sub_basenames = {os.path.basename(uri) for uri in dark_substituted}
-    skip_basenames = {os.path.basename(uri) for uri in image_skip}
+    skip_basenames = {os.path.basename(uri) for uri in image_skip} | {
+        os.path.basename(uri) for uri in native_files if uri
+    }
 
     outdir = app.outdir
     try:

@@ -165,7 +165,7 @@ class TestChapterRaggedBottomConfigRegistration:
         """
         import doxtr_pdf_layout_core  # noqa: F401
 
-        assert doxtr_pdf_layout_core.__version__ == "0.1.0"
+        assert doxtr_pdf_layout_core.__version__ == "0.2.0"
 
 
 class TestChapterRaggedBottomGuardRendered:

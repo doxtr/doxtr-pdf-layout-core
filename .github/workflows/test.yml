@@ -8,7 +8,7 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.USE_SELF_HOSTED == 'true' && 'self-hosted-amd64' || 'ubuntu-latest' }}
     steps:
     - uses: actions/checkout@v6
       with:
@@ -24,7 +24,14 @@ jobs:
     - name: Build Package
       run: python -m build
     - name: Install package
-      run: pip install -e .
+      env:
+        DOXTR_DEV_REPO_TOKEN: ${{ secrets.DOXTR_DEV_REPO_TOKEN }}
+      run: |
+        if [ -n "${DOXTR_DEV_REPO_TOKEN:-}" ]; then
+          git config --global "url.https://x-access-token:${DOXTR_DEV_REPO_TOKEN}@github.com/doxtr/.insteadOf" "https://github.com/doxtr/"
+          pip install "git+https://github.com/doxtr/doxtr-theme-core-dev.git@main"
+        fi
+        pip install -e .
     - name: Install test dependencies
       run: pip install pytest sphinx-needs
     - name: Run tests
